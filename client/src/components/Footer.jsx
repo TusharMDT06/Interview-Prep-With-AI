@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaRobot } from 'react-icons/fa';
 
-function footer() {
+function Footer() {
   return (
     <div className='bg-[#f3f3f3] flex justify-center px-4 pb-10 py-4 pt-10'>
       <div className='w-full max-w-6xl bg-white rounded-[24px] shadow-sm border border-gray-200 py-8 px-3 text-center'>
@@ -15,4 +15,4 @@ function footer() {
   );
 }
 
-export default footer;
+export default Footer;

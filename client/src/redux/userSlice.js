@@ -18,4 +18,5 @@ const userSlice = createSlice({
     }
 })
 export const { setUserData, setLoading } = userSlice.actions;
+export const selectUser = (state) => state.user.userData;
 export default userSlice.reducer;

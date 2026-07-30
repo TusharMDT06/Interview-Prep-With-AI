@@ -1,5 +1,5 @@
 import React from "react";
-import { Route, Routes, Navigate } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Home from "./pages/home";
 import Auth from "./pages/Auth";
 import { useEffect } from "react";
@@ -7,6 +7,9 @@ import axios from "axios";
 import { useDispatch } from "react-redux";
 import { setUserData } from "./redux/userSlice.js";
 import InterviewPages from "./pages/interviewPages.jsx";
+import InterviewHistory from "./pages/interviewHistory.jsx";
+import Pricing from "./pages/pricing.jsx";
+import InterviewReport from "./pages/interviewReport.jsx";
 
 export const serverUrl = "http://localhost:8000";
 
@@ -30,6 +33,9 @@ function App() {
       <Route path="/" element={<Home/>} />
       <Route path="/auth" element={<Auth />} />
       <Route path="/interview" element={<InterviewPages />} />
+      <Route path="/history" element={<InterviewHistory />} />
+      <Route path="/pricing" element={<Pricing />} />
+      <Route path="/report/:id" element={<InterviewReport />} />
      
     </Routes>
   );

@@ -46,7 +46,7 @@ const InterviewPages = () => {
       )}
 
       {step === 3 &&(
-        <Step3Report reportData={interviewData} />
+        <Step3Report report={interviewData} />
       )}
     </div>
   );

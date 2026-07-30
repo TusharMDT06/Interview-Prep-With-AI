@@ -98,12 +98,6 @@ export const generateQuestion = async (req, res) => {
             return res.status(404).json({ message: 'User not found.' });
         }
 
-        // Ensure user has credit field initialized (for backward compatibility)
-        if (user.credit === undefined || user.credit === null || user.credit === 0) {
-            user.credit = 100;
-            await user.save();
-        }
-
         // Check if user has enough credits
         if (user.credit < 5) {
             return res.status(402).json({ message: `Insufficient credits. You have ${user.credit} credits but need 5.` });
@@ -199,10 +193,11 @@ Make questions based on the candidate’s role, experience,interviewMode, projec
 
 export const submitAnswers = async (req, res) => {
     try {
-        const { interviewId, questionIndex, answers, timeTaken } = req.body;
+        const { interviewId, questionIndex, answer, answers, timeTaken } = req.body;
+        const userAnswer = answer || answers; // support both singular and plural
         const interview = await Interview.findById(interviewId);
         const question = interview.questions[questionIndex];
-        if (!answers) {
+        if (!userAnswer) {
             question.score = 0;
             question.feedback = 'you did not submit answers for this question.';
             question.answer = '';
@@ -270,7 +265,7 @@ Return ONLY valid JSON in this format:
         role: "user",
         content: `
 Question: ${question.question}
-Answer: ${answers}
+Answer: ${userAnswer}
 `
       }
     ];
@@ -281,7 +276,7 @@ Answer: ${answers}
 
         question.score = parsed.finalScore;
         question.feedback = parsed.feedback;
-        question.answer = answers;
+        question.answer = userAnswer;
         question.confident = parsed.confidence;
         question.communication = parsed.communication;
         question.correctness = parsed.correctness;
@@ -289,15 +284,54 @@ Answer: ${answers}
 
         return res.status(200).json({feedback:parsed.feedback})
 
-    }catch (error) {
+    } catch (error) {
         return res.status(500).json({ message: `Error submitting answer: ${error.message}` });
-
     }
+};
 
-}    
+export const getMyInterviews = async (req, res) => {
+    try {
+        const interviews = await Interview.find({ userId: req.userId }).sort({ createdAt: -1 });
+        return res.status(200).json(interviews);
+    } catch (error) {
+        return res.status(500).json({ message: `Error retrieving interviews: ${error.message}` });
+    }
+};
 
+export const getInterviewReport = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const interview = await Interview.findOne({ _id: id, userId: req.userId });
+        if (!interview) {
+            return res.status(404).json({ message: 'Interview report not found.' });
+        }
 
-    export const finishInterview = async (req, res) => {
+        const totalQuestions = interview.questions.length;
+        const totalConfidence = interview.questions.reduce((sum, q) => sum + (q.confident || 0), 0);
+        const totalCommunication = interview.questions.reduce((sum, q) => sum + (q.communication || 0), 0);
+        const totalCorrectness = interview.questions.reduce((sum, q) => sum + (q.correctness || 0), 0);
+
+        const confidence = totalQuestions ? Number((totalConfidence / totalQuestions).toFixed(1)) : 0;
+        const communication = totalQuestions ? Number((totalCommunication / totalQuestions).toFixed(1)) : 0;
+        const correctness = totalQuestions ? Number((totalCorrectness / totalQuestions).toFixed(1)) : 0;
+
+        return res.status(200).json({
+            finalScore: interview.finalScore || 0,
+            confidence,
+            communication,
+            correctness,
+            questionWiseScore: interview.questions.map(q => ({
+                question: q.question,
+                score: q.score || 0,
+                feedback: q.feedback || ''
+            }))
+        });
+    } catch (error) {
+        return res.status(500).json({ message: `Error retrieving interview report: ${error.message}` });
+    }
+};
+
+export const finishInterview = async (req, res) => {
         try {
             const { interviewId } = req.body;
             const interview = await Interview.findById(interviewId);
@@ -336,11 +370,11 @@ Answer: ${answers}
 
             await interview.save();
 
-            return res.status().json({
+            return res.status(200).json({
                 finalScore: Number(finalScore.toFixed(1)),
-                averageConfidence: Number(averageConfidence.toFixed(1)),
-                averageCommunication: Number(averageCommunication.toFixed(1)),
-                averageCorrectness: Number(averageCorrectness.toFixed(1)),
+                confidence: Number(averageConfidence.toFixed(1)),
+                communication: Number(averageCommunication.toFixed(1)),
+                correctness: Number(averageCorrectness.toFixed(1)),
                 questionWiseScore: interview.questions.map(q => ({
                     question: q.question,
                     score: q.score || 0,

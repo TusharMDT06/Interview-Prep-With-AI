@@ -19,7 +19,7 @@ const Step1Setup = ({onStart}) => {
   const[error, setError] = useState("");
   const[skills, setSkills] = useState([]);
   const[projects, setProjects] = useState([]);
-  const[loading, setLoading] = useState(false);
+  const[loading, setIsLoading] = useState(false);
 
 
   const handleUploadResume = async () => {
@@ -76,7 +76,7 @@ const Step1Setup = ({onStart}) => {
       return;
     }
 
-    setLoading(true);
+    setIsLoading(true);
     setError("");
     
     try {
@@ -88,9 +88,9 @@ const Step1Setup = ({onStart}) => {
       })
       console.log("Generated Questions:", result.data);
       if(userData){
-        dispatch(setUserData({...userData, credits: result.data.creditLeft}));
+        dispatch(setUserData({...userData, credit: result.data.creditLeft}));
       }
-      setLoading(false);
+      setIsLoading(false);
       onStart(result.data);
 
 
@@ -107,7 +107,7 @@ const Step1Setup = ({onStart}) => {
       }
       
       setError(errorMessage);
-      setLoading(false);
+      setIsLoading(false);
     }
   }
 

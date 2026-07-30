@@ -81,7 +81,7 @@ function Home() {
                   setShowAuth(true);
                   return;
                 }
-                navigate("/interview");
+                navigate("/history");
               }}
               whileHover={{ opacity: 0.9, scale: 1.05 }}
               whileTap={{ opacity: 1, scale: 0.95 }}
