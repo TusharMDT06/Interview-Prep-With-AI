@@ -11,7 +11,7 @@ import InterviewHistory from "./pages/interviewHistory.jsx";
 import Pricing from "./pages/pricing.jsx";
 import InterviewReport from "./pages/interviewReport.jsx";
 
-export const serverUrl = "http://localhost:8000";
+export const serverUrl = "https://interview-prep-with-ai-vr9m.onrender.com";
 
 function App() {
   const dispatch = useDispatch();
