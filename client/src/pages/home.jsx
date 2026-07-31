@@ -16,7 +16,7 @@ import creditImg from "../assets/credit.png";
 import resumeImg from "../assets/resume.png";
 import pdfImg from "../assets/pdf.png";
 import analyticsImg from "../assets/history.png";
-import Footer from "../components/footer.jsx";
+import Footer from "../components/Footer.jsx";
 
 function Home() {
   const { userData } = useSelector((state) => state.user);
