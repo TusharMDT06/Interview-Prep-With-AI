@@ -1,7 +1,7 @@
 import React from "react";
 import { Route, Routes } from "react-router-dom";
 import Home from "./pages/home";
-import Auth from "./pages/Auth";
+import Auth from "./pages/auth";
 import { useEffect } from "react";
 import axios from "axios";
 import { useDispatch } from "react-redux";
