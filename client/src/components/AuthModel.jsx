@@ -2,7 +2,7 @@ import React from 'react';
 import { useEffect } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { useSelector } from 'react-redux';
-import Auth from '../pages/Auth';
+import Auth from '../pages/auth';
 
 function AuthModel({onclose}) {
     const { userData } = useSelector((state) => state.user);
