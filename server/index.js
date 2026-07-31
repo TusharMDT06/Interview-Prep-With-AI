@@ -15,7 +15,7 @@ import interviewRouter from './routes/interview.routes.js';
 const app = express();
 
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:5174'],
+    origin: "https://interview-prep-with-ai-1.onrender.com",
     credentials: true
 
 }))
@@ -55,4 +55,4 @@ const startServer = async () => {
     process.on('SIGINT', shutdown);
 };
 
-startServer();
+startServer();
