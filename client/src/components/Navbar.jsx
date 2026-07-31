@@ -8,7 +8,7 @@ import { HiOutlineLogout } from "react-icons/hi";
 import axios from 'axios';
 import { serverUrl } from '../App';
 import { setUserData } from '../redux/userSlice';
-import Auth from '../pages/Auth'; 
+import Auth from '../pages/auth'; 
 import AuthModel from './AuthModel';
 
 
